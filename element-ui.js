@@ -59,16 +59,21 @@
   const nav = document.querySelector("#side-nav nav");
   const entries = Array.from(nav.querySelectorAll("[data-view]"), element => ({
     view: element.dataset.view,
-    portal: element.dataset.portalNav,
     label: element.textContent.trim(),
     icon: element.querySelector("i").className
   }));
+  const visibleEntries = ref([]);
+  const currentView = ref();
   createApp({
     render() {
-      return entries.map(entry => h(ElButton, {
-        key: entry.view, nativeType: "button", "data-portal-nav": entry.portal, "data-view": entry.view
+      return visibleEntries.value.map(entry => h(ElButton, {
+        key: entry.view, nativeType: "button", "data-view": entry.view,
+        "aria-current": entry.view === currentView.value ? "page" : undefined
       }, () => [h("i", { class: entry.icon, "aria-hidden": "true" }), entry.label]));
     }
   }).mount(nav);
-
+  window.renderWorkbenchNavigation = (canNavigate, activeView) => {
+    visibleEntries.value = entries.filter(entry => canNavigate(entry.view));
+    currentView.value = activeView;
+  };
 })();

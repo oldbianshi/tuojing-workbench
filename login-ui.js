@@ -11,7 +11,6 @@
   const profile = bench.querySelector(".account-profile");
   const accountToggle = document.getElementById("account-menu-toggle");
   const accountMenu = document.getElementById("account-menu");
-  const portalSwitch = document.getElementById("portal-switch");
   const logout = document.getElementById("logout");
 
   function toggleAccount(open, returnFocus = false) {
@@ -89,13 +88,6 @@
     }
   });
 
-  portalSwitch.addEventListener("click", event => {
-    const option = event.target.closest("[data-portal-option]");
-    if (!option || option.dataset.portalOption === bench.dataset.portal) return;
-    toggleAccount(false);
-    toggleNavigation(false);
-    window.BankPortal.switchTo(option.dataset.portalOption);
-  });
   document.getElementById("account-points").addEventListener("click", () => {
     if (bench.dataset.portal !== "user") return;
     toggleAccount(false);

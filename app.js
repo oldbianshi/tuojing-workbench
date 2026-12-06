@@ -1,5 +1,6 @@
 "use strict";
 const sessionKey = "bank-consumer-protection-demo-account-v1";
+const sessionVersion = 2;
 const sample = "本产品承诺保本，保证收益，是全网最佳理财产品。历史业绩证明未来收益。";
 const cleanSample = "本产品为非保本理财产品。理财非存款，产品有风险，投资须谨慎。";
 let role;
@@ -393,10 +394,7 @@ function render() {
   const navView = view === "status" ? detailOrigin : ({ submit: "materials", letters: "list", cases: reviewArea, caseDetail: reviewArea, reviewDetail: "reviewDesk" })[view] || view;
   document.querySelector("#page-name").textContent = ({home:"首页",materials:"发起送审",list:"我的送审",
     profile:"个人中心",reviewDesk: view === "reviewDetail" ? "材料审查详情" : "审查工作台", users:"账号管理",settings:"系统设置"})[navView];
-  for (const nav of workbench.querySelectorAll("[data-view]")) {
-    nav.hidden = !canNavigate(nav.dataset.view);
-    nav.setAttribute("aria-current", nav.dataset.view === navView ? "page" : "false");
-  }
+  window.renderWorkbenchNavigation(canNavigate, navView);
   const settings = view === "settings" && role === "admin";
   content.innerHTML = settings ? window.BankReviewAPI.settingsPage() :
     ({ home: homePage, materials: () => reviewViews(submitPage()), profile: () => window.BankUsers.profilePage(accountName),
@@ -570,7 +568,7 @@ function clearLoginError() {
 function storeSession(account) {
   try {
     if (account) sessionStorage.setItem(sessionKey, JSON.stringify({
-      username: account.username, role: account.role, authVersion: account.authVersion ?? 0
+      version: sessionVersion, username: account.username, role: account.role, authVersion: account.authVersion ?? 0
     }));
     else sessionStorage.removeItem(sessionKey);
   } catch {
@@ -585,6 +583,7 @@ function clearContext() {
   tasks = [];
   storedSnapshot = undefined;
   content.replaceChildren();
+  window.renderWorkbenchNavigation(canNavigate);
   report("");
 }
 
@@ -595,9 +594,6 @@ function enterWorkbench(account) {
   view = {admin:"users", reviewer:"reviewDesk", applicant:"home"}[role];
   detailOrigin = role === "reviewer" ? "reviewDesk" : "list";
   workbench.dataset.portal = account.portal;
-  for (const option of workbench.querySelectorAll("[data-portal-option]")) {
-    option.setAttribute("aria-pressed", String(option.dataset.portalOption === workbench.dataset.portal));
-  }
   document.querySelector("#identity").textContent = {applicant:"申请人", reviewer:"审查员", admin:"管理员"}[role];
   loginForm.reset();
   loginForm.elements.password.type = "password";
@@ -680,23 +676,6 @@ window.BankPortal = {
     if (!account || account.enabled === false || account.role !== role) return;
     authVersion = account.authVersion ?? 0;
     storeSession(account);
-  },
-  switchTo(target) {
-    const presets = {user: "user", review: "reviewer", admin: "admin"};
-    if (!activeSession() || !Object.hasOwn(presets, target) || target === workbench.dataset.portal) return;
-    if (!Object.values(presets).includes(accountName)) {
-      requestLogin(presets[target], "请输入目标账号的密码以切换工作端。");
-      return;
-    }
-    const account = window.BankUsers.find(presets[target]);
-    if (!account || account.enabled === false || account.portal !== target) {
-      report("目标账号当前不可用。", true);
-      return;
-    }
-    clearContext();
-    storeSession(account);
-    enterWorkbench(account);
-    document.querySelector("#page-name").focus({ preventScroll: true });
   }
 };
 
@@ -704,7 +683,7 @@ let savedAccount;
 try {
   const saved = JSON.parse(sessionStorage.getItem(sessionKey) || "null");
   if (saved) {
-    const account = window.BankUsers.find(saved.username);
+    const account = saved.version === sessionVersion ? window.BankUsers.find(saved.username) : null;
     if (account && account.enabled !== false && account.role === saved.role && (account.authVersion ?? 0) === saved.authVersion) savedAccount = account;
     else storeSession(null);
   }

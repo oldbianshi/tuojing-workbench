@@ -13,10 +13,10 @@
   <link rel="stylesheet" href="cases.css">
   <script defer src="vendor/vue.runtime.global.prod.js"></script>
   <script defer src="vendor/element-plus.full.min.js"></script>
-  <script defer src="element-ui.js"></script>
+  <script defer src="element-ui.js?v=2"></script>
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="login.css">
-  <link rel="stylesheet" href="shell.css">
+  <link rel="stylesheet" href="shell.css?v=2">
   <link rel="stylesheet" href="dashboard.css">
   <link rel="stylesheet" href="reviewer.css">
   <link rel="stylesheet" href="material-editor.css">
@@ -29,8 +29,8 @@
   <script defer src="letters.js"></script>
   <script defer src="reviewer.js"></script>
   <script defer src="material-editor.js"></script>
-  <script defer src="app.js"></script>
-  <script defer src="login-ui.js"></script>
+  <script defer src="app.js?v=2"></script>
+  <script defer src="login-ui.js?v=2"></script>
 </head>
 <body>
   <div id="login-screen">
@@ -62,24 +62,19 @@
         <button type="button" id="nav-close" aria-label="收起导航">×</button>
       </div>
       <nav aria-label="工作台导航">
-        <button type="button" data-portal-nav="user" data-view="home"><i class="nav-icon ni-home" aria-hidden="true"></i>首页</button>
-        <button type="button" data-portal-nav="user" data-view="materials"><i class="nav-icon ni-file" aria-hidden="true"></i>发起送审</button>
-        <button type="button" data-portal-nav="user" data-view="list"><i class="nav-icon ni-list" aria-hidden="true"></i>我的送审</button>
-        <button type="button" data-portal-nav="user" data-view="profile"><i class="nav-icon ni-person" aria-hidden="true"></i>个人中心</button>
-        <button type="button" data-portal-nav="review" data-view="reviewDesk"><i class="nav-icon ni-file" aria-hidden="true"></i>审查工作台</button>
-        <button type="button" data-portal-nav="admin" data-view="users"><i class="nav-icon ni-person" aria-hidden="true"></i>账号管理</button>
-        <button type="button" data-portal-nav="admin" data-view="settings"><i class="nav-icon ni-gear" aria-hidden="true"></i>系统设置</button>
+        <button type="button" data-view="home"><i class="nav-icon ni-home" aria-hidden="true"></i>首页</button>
+        <button type="button" data-view="materials"><i class="nav-icon ni-file" aria-hidden="true"></i>发起送审</button>
+        <button type="button" data-view="list"><i class="nav-icon ni-list" aria-hidden="true"></i>我的送审</button>
+        <button type="button" data-view="profile"><i class="nav-icon ni-person" aria-hidden="true"></i>个人中心</button>
+        <button type="button" data-view="reviewDesk"><i class="nav-icon ni-file" aria-hidden="true"></i>审查工作台</button>
+        <button type="button" data-view="users"><i class="nav-icon ni-person" aria-hidden="true"></i>账号管理</button>
+        <button type="button" data-view="settings"><i class="nav-icon ni-gear" aria-hidden="true"></i>系统设置</button>
       </nav>
     </aside>
     <header class="workspace-header">
       <button type="button" id="nav-toggle" aria-controls="side-nav" aria-expanded="false" aria-label="展开导航">☰</button>
       <div id="mobile-brand-slot"></div>
       <div class="account-cluster">
-        <div id="portal-switch" role="group" aria-label="切换工作端">
-          <button type="button" data-portal-option="user" aria-pressed="false">用户端</button>
-          <button type="button" data-portal-option="review" aria-pressed="false">审查端</button>
-          <button type="button" data-portal-option="admin" aria-pressed="false">管理端</button>
-        </div>
         <div class="account-profile">
           <button id="account-menu-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu" aria-label="账号菜单" aria-describedby="identity">
             <span id="account-avatar" aria-hidden="true"></span><strong id="account-name"></strong><i class="account-chevron" aria-hidden="true"></i>
