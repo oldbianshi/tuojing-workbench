@@ -1,0 +1,44 @@
+#workbench .rv-desk,#workbench .rv-detail {display:grid;gap:20px}
+#workbench .rv-desk .panel,#workbench .rv-detail .panel {min-width:0;margin:0;border:1px solid #cfdeed;border-radius:14px;background:#fff;padding:clamp(18px,2.2vw,32px)}
+#workbench .rv-desk h2,#workbench .rv-detail h2 {font-size:26px;line-height:1.35;margin:0 0 16px}
+#workbench .rv-detail h3 {font-size:22px;line-height:1.48;margin:0}
+#workbench .rv-count,#workbench .rv-num {display:inline-block;border-radius:5px;padding:0 .35em;background:#e9f2ff;color:#174db3;font-size:20px}
+#workbench .rv-num {margin-right:.45em}
+#workbench .rv-queue .table-wrap {overflow:auto}
+#workbench .rv-queue table {min-width:620px;width:100%;text-align:left;border-collapse:collapse}
+#workbench .rv-queue td,#workbench .rv-queue th {padding:12px;border-bottom:1px solid #dce7f1}
+#workbench .rv-sub {display:block;color:#526980}
+#workbench .rv-title {min-width:0}
+#workbench .rv-title h2 {margin-top:16px;margin-bottom:5px}
+#workbench .rv-title p,#workbench .rv-meta {margin:.3em 0;color:#506782}
+#workbench .rv-columns {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:20px}
+#workbench .rv-text,#workbench .rv-detail .letter-body {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9}
+#workbench #content .rv-mark {display:inline;min-height:0;border:0;border-radius:3px;background:#fff0be;color:#724609;padding:0 .1em;font:inherit;line-height:inherit;text-align:left;box-shadow:none}
+#workbench .rv-mark sup {font-size:20px;line-height:0}
+#workbench #content .rv-mark.rv-selected {background:#fbd473;outline:2px solid #9b6800}
+#workbench .rv-note {padding:18px 0;border-top:1px solid #dce7f1;scroll-margin-top:90px;overflow-wrap:anywhere}
+#workbench .rv-note.rv-selected {outline:2px solid #77a6ec;outline-offset:4px}
+#workbench .rv-note p {margin:.5em 0}
+#workbench .rv-actions {display:flex;gap:8px;flex-wrap:wrap;margin:.65em 0}
+#workbench #content .rv-text-button {border:0;background:none;color:#164fb7;text-decoration:underline;padding:3px 0}
+#workbench .rv-detail label {display:grid;gap:6px;margin:12px 0}
+#workbench .rv-detail .rv-check {display:flex;align-items:center;gap:10px}
+#workbench .rv-check input {width:20px;height:20px;flex:none}
+#workbench .rv-detail textarea,#workbench .rv-detail input:not([type=checkbox]) {width:100%;box-sizing:border-box}
+#workbench .rv-detail textarea {resize:vertical}
+#workbench .rv-detail .rv-manual {margin-top:14px;border-top:1px solid #dce7f1;padding-top:14px}
+#workbench .rv-manual summary {cursor:pointer;color:#164fb7;font-weight:600}
+#workbench .rv-final form {display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#workbench .rv-preview {scroll-margin-top:90px}
+#workbench .rv-detail button:focus-visible,#workbench .rv-desk button:focus-visible,#workbench .rv-note:focus-visible {outline:3px solid #1a56c5;outline-offset:2px}
+@media(max-width:960px){#workbench .rv-columns {grid-template-columns:1fr}}
+@media(max-width:670px){
+  #workbench .rv-queue .table-wrap {overflow:visible}
+  #workbench .rv-queue table,#workbench .rv-queue tbody {display:block;width:100%;min-width:0}
+  #workbench .rv-queue thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #workbench .rv-queue tr {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;border-top:1px solid #dce7f1;padding:12px 0}
+  #workbench .rv-queue td {padding:0;border:0;overflow-wrap:anywhere}
+  #workbench .rv-queue td:nth-child(1) {grid-column:1;grid-row:1}
+  #workbench .rv-queue td:nth-child(2),#workbench .rv-queue td:nth-child(3) {grid-column:1 / -1;color:#526980}
+  #workbench .rv-queue td:nth-child(4) {grid-row:1;grid-column:2}
+}

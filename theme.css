@@ -1,0 +1,122 @@
+:root {
+  --ui-font: "Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Source Han Sans SC",system-ui,sans-serif;
+  --type-body:20px; --type-subtitle:24px; --type-heading:32px; --type-display:48px;
+  --ui-blue:#2058d9; --ui-ink:#172e4a; --ui-muted:#536982; --ui-line:#d8e4ef;
+  --el-color-primary:#2058d9; --el-font-family:var(--ui-font); --el-font-size-base:20px;
+  --el-font-size-small:20px; --el-font-size-extra-small:20px; --el-border-radius-base:8px;
+  --el-component-size:48px; --el-component-size-large:52px;
+}
+body, button, input, select, textarea {font-family:var(--ui-font)}
+body,#workbench,#login-screen {font-size:var(--type-body)}
+.wordmark {font-family:var(--ui-font);font-size:36px;letter-spacing:.04em;color:#1849bc;line-height:1.2}
+.wordmark strong {font-weight:700}
+#workbench {font:400 20px/1.55 var(--ui-font);--workspace-gutter:32px;--workspace-card-padding:28px;--workspace-header-height:84px;--workspace-blue:var(--ui-blue);--workspace-ink:var(--ui-ink);--workspace-muted:var(--ui-muted)}
+#workbench .workspace-header {padding:16px var(--workspace-gutter)}
+#workbench .workspace-layout {grid-template-columns:216px minmax(0,1fr);gap:24px;padding-top:12px}
+#workbench #side-nav {padding:16px 12px;top:16px;min-height:calc(100svh - 128px)}
+#workbench #side-nav nav {min-height:calc(100svh - 160px)}
+#workbench #side-nav [data-view="profile"] {margin-top:auto;border-top:1px solid var(--ui-line);border-radius:0;padding-top:16px}
+#workbench #side-nav [data-view="profile"][aria-current=page] {border-radius:8px}
+#workbench #side-nav button {font-size:20px;gap:12px;padding:12px 16px}
+#workbench .nav-icon {width:24px;height:24px;border:0;transform:none}
+#workbench .nav-icon:before,#workbench .nav-icon:after {display:none}
+#workbench #page-name {font-size:32px;line-height:1.25;font-weight:700;letter-spacing:.01em;margin:0 0 20px}
+#workbench #content :is(p,li,label,button,input,textarea,select,td,th,dt,dd,.badge,.meta,summary,small,.field-hint,.letter-byline,.text-action,.task-link,.home-empty,.letter-list-record>summary span) {font-size:20px}
+#workbench #content :is(h2,h3,.password-settings summary) {font-size:24px;font-weight:600;line-height:1.4}
+#workbench #content h2 {margin-bottom:16px}
+#workbench #content .home-card-heading h2 {margin:0}
+#workbench #content .panel,#workbench #content .home-card {border-radius:16px}
+#workbench #content .home-grid {grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:20px}
+#workbench #content .home-card {min-height:208px;padding:28px}
+#workbench #content .home-balance {background:linear-gradient(115deg,#fff 15%,#f6faff 100%)}
+#workbench #content .points-value {margin:16px 0 4px}
+#workbench #content .points-value strong {font-size:48px;font-weight:650;line-height:1.12}
+#workbench #content .home-empty {padding:20px 0 8px}
+#workbench #content .home-card .text-action {font-weight:500}
+#workbench #content .meta {gap:8px;margin:12px 0}
+#workbench #content .badge {padding:4px 8px;border-radius:4px}
+#workbench #content form:not(.settings-form) {max-width:960px}
+#workbench #content .settings-form {max-width:none}
+#workbench #content .settings-form label {max-width:800px}
+#workbench #content label {margin-bottom:16px}
+#workbench #content :is(input:not([type=checkbox]),textarea,select) {padding:8px 12px;border-radius:8px;margin-top:8px;min-height:48px}
+#workbench #content button {padding:8px 16px}
+#workbench #content :is(.text-action,.task-link) {padding:4px 0}
+#workbench #content .table-wrap {max-width:100%}
+#workbench #content .table-wrap th {font-weight:600}
+#workbench .account-cluster {gap:12px}
+#workbench #account-name,#workbench #account-avatar,#workbench #identity,#workbench #logout,#workbench #account-points {font:500 20px/1.3 var(--ui-font)}
+#workbench #account-name {font-weight:600}
+#workbench #identity {padding:4px 8px}
+#workbench #account-avatar {width:44px;height:44px;font-weight:600}
+#workbench #account-points {border:0;background:transparent;color:#2358bc;padding:0;text-align:left;white-space:nowrap}
+#workbench #account-points:enabled:hover {text-decoration:underline}
+#workbench #account-points:disabled {opacity:1;color:var(--ui-muted)}
+#workbench .field-hint {color:#53677e}
+#workbench #credit-section:focus {outline:2px solid #78a2ea;outline-offset:2px}
+@media (min-width:1800px) {
+  #workbench {--workspace-gutter:48px;--workspace-card-padding:32px}
+  #workbench .workspace-layout {grid-template-columns:240px minmax(0,1fr);gap:28px}
+}
+@media (max-width:1040px) {
+  #workbench {--workspace-gutter:20px;--workspace-card-padding:24px}
+  #workbench .workspace-layout {grid-template-columns:184px minmax(0,1fr);gap:16px}
+}
+@media (max-width:740px) {
+  #workbench #content .home-grid {grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:700px) {
+  #workbench {--workspace-gutter:16px;--workspace-card-padding:20px}
+  #workbench .workspace-header {padding:12px 16px}
+  #workbench #nav-toggle {font-size:20px}
+  #workbench #side-nav {top:0;min-height:100dvh}
+  #workbench #side-nav nav {min-height:calc(100dvh - 40px)}
+  #workbench .workspace-layout {display:block}
+  #workbench #page-name {font-size:28px;margin-bottom:16px}
+  #workbench #content .home-card {min-height:152px;padding:20px}
+  #workbench .account-cluster {gap:8px}
+  .wordmark {font-size:32px}
+}
+@media (max-width:660px) {
+  #workbench .task-table {overflow:visible}
+  #workbench .task-table table {display:block;min-width:0}
+  #workbench .task-table thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #workbench .task-table tbody {display:block}
+  #workbench .task-table tr {display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:4px;border-bottom:1px solid var(--ui-line);padding:16px 0}
+  #workbench .task-table tr:last-child {border:0}
+  #workbench .task-table td {padding:0;border:0}
+  #workbench .task-table .task-name {order:0;font-weight:600}
+  #workbench .task-table .task-action {order:1;text-align:right}
+  #workbench .task-table .task-status {order:2;color:var(--ui-muted)}
+  #workbench .task-table .task-owner {order:3;text-align:right;color:var(--ui-muted)}
+  #workbench .task-table .task-day,#workbench .task-table .task-version {display:none}
+  #workbench #content .task-table .task-action button {padding:0 4px}
+}
+@media (max-width:520px) {
+  #workbench .account-cluster {justify-content:flex-end}
+  #workbench #identity {order:0}
+  #workbench #account-avatar {order:1}
+  #workbench .account-details {order:2;min-width:0}
+  #workbench #account-name {max-width:5em}
+  #workbench #settings-shortcut[hidden]+#logout {margin-inline-start:4px}
+}
+
+.logo-window {position:relative;display:inline-block;width:40px;height:44px;overflow:hidden;flex:none}
+.logo-window img {position:absolute;width:154%;max-width:none;height:auto;top:-20%;left:-25%}
+.wordmark {gap:12px;color:#123949;letter-spacing:.04em}
+@media (max-width:660px) {
+  .logo-window {width:32px;height:36px}
+}
+
+#workbench #content .submission-fields,
+#workbench #content .submission-source {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+#workbench #content .submission-source {align-items:center;margin:4px 0 20px;padding:20px;border:1px dashed #b9ccdf;border-radius:12px;background:#f8fbff}
+#workbench #content .choose-material {position:relative;display:table;margin:12px 0 0;padding:8px 16px;border:1px solid #aec8ed;border-radius:8px;background:#fff;color:var(--ui-blue);cursor:pointer}
+#workbench #content .choose-material:focus-within {outline:3px solid #5985ff;outline-offset:2px}
+#workbench #content #material-upload {position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}
+#workbench #content .source-note {padding-left:20px;border-left:1px solid #d8e5f1}
+#workbench #content .source-note p,#workbench #content #upload-state {margin:8px 0 0;color:var(--ui-muted);font-weight:400}
+@media (max-width:720px) {
+  #workbench #content .submission-fields,#workbench #content .submission-source {grid-template-columns:1fr;gap:0}
+  #workbench #content .source-note {margin-top:16px;padding:12px 0 0;border-left:0;border-top:1px solid #d8e5f1}
+}

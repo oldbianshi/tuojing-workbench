@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="390" viewBox="0 0 650 390" fill="none">
+  <defs>
+    <linearGradient id="rear" x1="90" y1="280" x2="222" y2="394" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f4fdff" stop-opacity=".72"/><stop offset=".5" stop-color="#b4e8ff" stop-opacity=".88"/><stop offset="1" stop-color="#66baff"/>
+    </linearGradient>
+    <linearGradient id="top" x1="351" y1="67" x2="589" y2="214" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b6fff3"/><stop offset=".49" stop-color="#63e9df"/><stop offset="1" stop-color="#80f1f4"/>
+    </linearGradient>
+    <linearGradient id="front" x1="394" y1="184" x2="469" y2="419" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b9f8f3" stop-opacity=".72"/><stop offset=".56" stop-color="#a4ddff" stop-opacity=".67"/><stop offset="1" stop-color="#b2e2ff"/>
+    </linearGradient>
+    <linearGradient id="side" x1="576" y1="145" x2="648" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#25c9cb"/><stop offset=".57" stop-color="#69e5e6"/><stop offset="1" stop-color="#87eaf4"/>
+    </linearGradient>
+    <linearGradient id="lower" x1="132" y1="385" x2="205" y2="339" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#61b8fa"/><stop offset="1" stop-color="#bfe8ff"/>
+    </linearGradient>
+  </defs>
+  <path d="M-1 392 242 139Q250 130 261 128L381 107 146 392Z" fill="url(#rear)"/>
+  <path d="M-1 392 242 139Q250 130 261 128L381 107" stroke="#f8ffff" stroke-width="2"/>
+  <path d="M132 392 430 44Q436 36 446 34L652-1v257L532 392Z" fill="url(#front)"/>
+  <path d="m304 193 126-149q6-8 16-10L652-1v135l-336 54q-7 1-12 5Z" fill="url(#top)"/>
+  <path d="m582 146 70-12v122L532 392l42-56q8-10 8-23Z" fill="url(#side)"/>
+  <path d="m132 392 70-82q-7 10-7 19v63Z" fill="url(#lower)"/>
+  <g stroke="#f4ffff" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M132 392 430 44Q436 36 446 34L652-1" stroke-width="2"/>
+    <path d="M296 201q8-11 20-13l336-54" stroke-width="1.5"/>
+    <path d="M582 147v166q0 12-8 23l-42 56" stroke-width="1.6" opacity=".75"/>
+  </g>
+</svg>

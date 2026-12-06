@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf4ff">
+  <title>拓镜 · 消保审查工作台</title>
+  <link rel="icon" type="image/png" href="tuojing-logo.png">
+  <link rel="stylesheet" href="vendor/element-plus.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="workbench.css">
+  <link rel="stylesheet" href="element-ui.css">
+  <link rel="stylesheet" href="cases.css">
+  <script defer src="vendor/vue.runtime.global.prod.js"></script>
+  <script defer src="vendor/element-plus.full.min.js"></script>
+  <script defer src="element-ui.js"></script>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="login.css">
+  <link rel="stylesheet" href="shell.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="reviewer.css">
+  <link rel="stylesheet" href="material-editor.css">
+  <link rel="stylesheet" href="density.css">
+  <script defer src="review.js"></script>
+  <script defer src="cases.js"></script>
+  <script defer src="api-settings.js"></script>
+  <script defer src="users.js"></script>
+  <script defer src="credits.js"></script>
+  <script defer src="letters.js"></script>
+  <script defer src="reviewer.js"></script>
+  <script defer src="material-editor.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="login-ui.js"></script>
+</head>
+<body>
+  <div id="login-screen">
+    <img class="entry-fold" src="login-fold.svg" alt="" aria-hidden="true">
+    <header class="entry-header">
+      <div class="wordmark"><span class="logo-window"><img src="tuojing-logo.png" alt=""></span><strong>拓镜</strong></div>
+    </header>
+    <main class="entry-layout">
+      <section class="entry-hero" aria-labelledby="hero-title">
+        <h1 id="hero-title"><span>消费者权益保护</span><span>智能审查工作台</span></h1>
+      </section>
+      <section class="login-card" aria-labelledby="login-title">
+        <h2 id="login-title">欢迎登录</h2>
+        <form id="login-form">
+          <label for="username">账号</label>
+          <div id="username-control"></div>
+          <label for="password">密码</label>
+          <div class="password-field"><div id="password-control"></div><button type="button" id="toggle-password" aria-label="显示密码" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m4 4 16 16"/></svg></button></div>
+          <p id="login-error" role="alert" hidden></p>
+          <div id="submit-control"></div>
+        </form>
+      </section>
+    </main>
+  </div>
+  <div id="workbench" hidden>
+    <aside id="side-nav">
+      <div class="sidebar-brand-row">
+        <div class="wordmark"><span class="logo-window"><img src="tuojing-logo.png" alt=""></span><strong>拓镜</strong></div>
+        <button type="button" id="nav-close" aria-label="收起导航">×</button>
+      </div>
+      <nav aria-label="工作台导航">
+        <button type="button" data-portal-nav="user" data-view="home"><i class="nav-icon ni-home" aria-hidden="true"></i>首页</button>
+        <button type="button" data-portal-nav="user" data-view="materials"><i class="nav-icon ni-file" aria-hidden="true"></i>发起送审</button>
+        <button type="button" data-portal-nav="user" data-view="list"><i class="nav-icon ni-list" aria-hidden="true"></i>我的送审</button>
+        <button type="button" data-portal-nav="user" data-view="profile"><i class="nav-icon ni-person" aria-hidden="true"></i>个人中心</button>
+        <button type="button" data-portal-nav="review" data-view="reviewDesk"><i class="nav-icon ni-file" aria-hidden="true"></i>审查工作台</button>
+        <button type="button" data-portal-nav="admin" data-view="users"><i class="nav-icon ni-person" aria-hidden="true"></i>账号管理</button>
+        <button type="button" data-portal-nav="admin" data-view="settings"><i class="nav-icon ni-gear" aria-hidden="true"></i>系统设置</button>
+      </nav>
+    </aside>
+    <header class="workspace-header">
+      <button type="button" id="nav-toggle" aria-controls="side-nav" aria-expanded="false" aria-label="展开导航">☰</button>
+      <div id="mobile-brand-slot"></div>
+      <div class="account-cluster">
+        <div id="portal-switch" role="group" aria-label="切换工作端">
+          <button type="button" data-portal-option="user" aria-pressed="false">用户端</button>
+          <button type="button" data-portal-option="review" aria-pressed="false">审查端</button>
+          <button type="button" data-portal-option="admin" aria-pressed="false">管理端</button>
+        </div>
+        <div class="account-profile">
+          <button id="account-menu-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu" aria-label="账号菜单" aria-describedby="identity">
+            <span id="account-avatar" aria-hidden="true"></span><strong id="account-name"></strong><i class="account-chevron" aria-hidden="true"></i>
+          </button>
+          <button type="button" id="account-points"><span id="points-balance"></span> <strong>积分</strong></button>
+          <div id="account-menu" role="menu" aria-label="账号操作" hidden>
+            <span id="identity" role="presentation"></span>
+            <button type="button" id="logout" role="menuitem">退出登录</button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="workspace-layout">
+      <button id="nav-backdrop" type="button" aria-label="收起导航" tabindex="-1"></button>
+      <main id="workspace-main"><h1 id="page-name" tabindex="-1"></h1><p id="feedback" role="status" aria-live="polite" hidden></p><div id="content"></div></main>
+    </div>
+  </div>
+</body>
+</html>

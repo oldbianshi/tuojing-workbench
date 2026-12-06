@@ -1,0 +1,62 @@
+#workbench .material-field { margin: 18px 0; }
+#workbench .material-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 8px;
+  margin-top: 8px;
+  border: 1px solid #bfcede;
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  background: #f4f7fc;
+}
+#workbench #content .material-toolbar button {
+  padding: 4px 10px;
+  min-height: 34px;
+  background: transparent;
+  border-color: transparent;
+}
+#workbench #content .material-toolbar button[aria-pressed=true] { color: #164fac; border-color: #afc9eb; background: #e4efff; }
+#workbench #material-editor {
+  min-height: 216px;
+  max-height: 65vh;
+  overflow: auto;
+  padding: 14px 16px;
+  border: 1px solid #bfcede;
+  border-radius: 0 0 8px 8px;
+  background: #fff;
+  color: var(--ui-ink, #22364c);
+  overflow-wrap: anywhere;
+}
+#workbench #material-editor:focus { outline: 2px solid #6796dc; outline-offset: -1px; }
+#workbench #material-editor:empty::before { content: attr(data-placeholder); color: #677990; pointer-events: none; }
+#workbench #content :is(#material-editor,.material-reading,.rv-text) p { white-space: pre-wrap; }
+#workbench #content #material-editor p, #workbench #content .material-reading p { margin: 0 0 .45em; }
+#workbench #content #material-editor :last-child, #workbench #content .material-reading :last-child { margin-bottom: 0; }
+#workbench #content #material-count { text-align: right; margin: 4px 0 0; }
+#workbench #material-folder {
+  width: min(620px, calc(100% - 32px));
+  max-height: 85vh;
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid #cfdaea;
+  border-radius: 16px;
+  color: #18324e;
+  box-shadow: 0 14px 52px #243d622b;
+}
+#workbench #material-folder::backdrop { background: #18314f52; }
+#workbench .material-folder-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#workbench #content .material-folder-head h2 { margin: 0; }
+#workbench #content [data-folder-close] { min-width: 40px; min-height: 40px; padding: 0; color: #425c79; background: #f0f4fa; }
+#workbench #content #material-folder ul { list-style: none; margin: 18px 0; padding: 0; }
+#workbench #content #material-folder [data-preset-file] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  overflow-wrap: anywhere;
+}
+#workbench .file-extension { color: #245ca7; font-weight: 650; }
+#workbench #content .source-upload #open-material-folder { display: block; margin: 8px 0 0; }

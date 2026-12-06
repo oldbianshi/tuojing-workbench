@@ -1,0 +1,9 @@
+#workbench #side-nav .el-button {
+  margin-left: 0;
+  height: auto;
+  transition-property: background-color, color, border-color;
+}
+#workbench #side-nav .el-button > span { display: inline-flex; align-items: center; gap: 12px; }
+@media (max-width: 700px) {
+  #workbench #side-nav { transition-property: transform; }
+}

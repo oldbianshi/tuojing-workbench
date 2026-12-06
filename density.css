@@ -1,0 +1,11 @@
+:root { --display-scale: 0.8; --workspace-height: calc(100dvh / var(--display-scale)); }
+body { zoom: var(--display-scale); }
+#login-screen, #workbench { min-height: var(--workspace-height); }
+.entry-layout { min-height: calc(100svh / var(--display-scale)); }
+#workbench #side-nav { height: var(--workspace-height); }
+#workbench #account-menu-toggle > #account-avatar { order: 0; }
+#workbench #content .model-settings .field-hint { margin: -4px 0 20px; color: var(--ui-muted); }
+#workbench #content #model-test-result { margin: 16px 0 0; }
+@media (max-width: 700px) {
+  .entry-layout { min-height: auto; }
+}

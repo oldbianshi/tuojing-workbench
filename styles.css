@@ -1,0 +1,12 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Segoe UI",system-ui,sans-serif;color:#18273d;background:#eaf4ff;font-synthesis:none}
+body{margin:0}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #5985ff;outline-offset:3px}
+.wordmark{display:inline-flex;align-items:center;gap:11px;white-space:nowrap;font-size:22px;line-height:1.15;color:#2057cc;letter-spacing:-.03em}
+.wordmark strong{font-weight:720}.brand-context{font-size:.82em;color:#334562;font-weight:540;letter-spacing:.02em}.brand-divider{width:1px;height:21px;background:#b4c8de;margin:0 1px}
+.nav-icon{width:17px;height:17px;position:relative;display:inline-block;flex:none;border:1.6px solid currentColor;border-radius:3px}
+.ni-home{width:14px;height:13px;transform:translateY(2px);border-top:0}.ni-home:before{content:"";position:absolute;width:10px;height:10px;border:solid currentColor;border-width:1.6px 0 0 1.6px;transform:rotate(45deg);top:-5px;left:1px}.ni-file:after,.ni-list:after{content:"";position:absolute;inset:4px 3px;background:repeating-linear-gradient(currentColor 0 1px,transparent 1px 4px)}.ni-wallet:after{content:"";position:absolute;right:-2px;top:4px;width:7px;height:5px;border:1.5px solid currentColor;border-radius:2px;background:inherit}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
